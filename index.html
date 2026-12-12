@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bridges of Possibilities — Kid &amp; Parent Helper Toolkit</title>
+  <!-- Google Fonts: Quicksand & Nunito for warm, rounded, child-friendly legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       LOW-STIMULATION PASTEL PALETTE & TACTILE DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-cream: #FDFBF7;
+      --sage: #7FB08E;
+      --sage-dark: #5C8E6B;
+      --sky: #7BB8D8;
+      --sky-dark: #5293B5;
+      --butter: #F6D365;
+      --butter-dark: #D4AC3B;
+      --coral: #F4A28C;
+      --coral-dark: #D47A63;
+      --lavender: #B8A9E6;
+      --lavender-dark: #907EC9;
+      --charcoal: #2D3748;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    /* Soft Organic Nature Backdrop */
+    .meadow-canvas-bg {
+      background-color: #FDFBF7;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(123, 184, 216, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 90% 14%, rgba(246, 211, 101, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 14% 88%, rgba(127, 176, 142, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 88% 86%, rgba(184, 169, 230, 0.15) 0%, transparent 34%);
+    }
+
+    /* Tactile 64px+ Kid-Safe Buttons */
+    .btn-tactile {
+      min-height: 64px;
+      min-width: 64px;
+      border-radius: 1.5rem;
+      font-weight: 800;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background-color 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-tactile:active {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .btn-sage {
+      background-color: #8FC09E;
+      color: #1E293B;
+      border: 3px solid #B7DEC3;
+      box-shadow: 0 5px 0 #5C8E6B, 0 8px 16px rgba(127, 176, 142, 0.2);
+    }
+    .btn-sage:active { box-shadow: 0 1px 0 #5C8E6B; }
+
+    .btn-sky {
+      background-color: #8CC4E2;
+      color: #1E293B;
+      border: 3px solid #B8DEF2;
+      box-shadow: 0 5px 0 #5293B5, 0 8px 16px rgba(123, 184, 216, 0.2);
+    }
+    .btn-sky:active { box-shadow: 0 1px 0 #5293B5; }
+
+    .btn-butter {
+      background-color: #F7DA7E;
+      color: #1E293B;
+      border: 3px solid #FCEAB1;
+      box-shadow: 0 5px 0 #D4AC3B, 0 8px 16px rgba(246, 211, 101, 0.22);
+    }
+    .btn-butter:active { box-shadow: 0 1px 0 #D4AC3B; }
+
+    .btn-coral {
+      background-color: #F6B19E;
+      color: #1E293B;
+      border: 3px solid #FAD0C4;
+      box-shadow: 0 5px 0 #D47A63, 0 8px 16px rgba(244, 162, 140, 0.22);
+    }
+    .btn-coral:active { box-shadow: 0 1px 0 #D47A63; }
+
+    .btn-lavender {
+      background-color: #C5B8EC;
+      color: #1E293B;
+      border: 3px solid #DDD5F6;
+      box-shadow: 0 5px 0 #907EC9, 0 8px 16px rgba(184, 169, 230, 0.22);
+    }
+    .btn-lavender:active { box-shadow: 0 1px 0 #907EC9; }
+
+    .btn-cream {
+      background-color: #FFFFFF;
+      color: #2D3748;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 5px 0 #CBD5E1, 0 6px 14px rgba(45, 55, 72, 0.06);
+    }
+    .btn-cream:active { box-shadow: 0 1px 0 #CBD5E1; }
+
+    /* Routine Card Flip & Bounce Animation */
+    @keyframes stepCompletePop {
+      0% { transform: scale(1) rotateY(0deg); }
+      40% { transform: scale(1.08) rotateY(14deg); }
+      75% { transform: scale(0.97) rotateY(-4deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+    .step-card-done {
+      animation: stepCompletePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Star Drop into Jar Animation */
+    @keyframes starDropJar {
+      0% { transform: translateY(-90px) scale(0.4) rotate(-35deg); opacity: 0; }
+      65% { transform: translateY(6px) scale(1.15) rotate(10deg); opacity: 1; }
+      85% { transform: translateY(-3px) scale(0.95) rotate(-4deg); opacity: 1; }
+      100% { transform: translateY(0px) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .star-drop-anim {
+      animation: starDropJar 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Gentle Bunny Hop during Timer */
+    @keyframes bunnyHop {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-3deg); }
+    }
+    .bunny-walking {
+      animation: bunnyHop 0.65s ease-in-out infinite;
+    }
+
+    /* Bubble Wrap Tactile Dome Styling */
+    .bubble-dome {
+      border-radius: 9999px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .bubble-unpopped {
+      box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.08), inset 4px 6px 10px rgba(255, 255, 255, 0.85), 0 4px 8px rgba(45, 55, 72, 0.08);
+    }
+    .bubble-popped {
+      transform: scale(0.86);
+      box-shadow: inset 3px 4px 8px rgba(0, 0, 0, 0.12);
+      opacity: 0.55;
+    }
+
+    /* Floating Firefly Twinkle */
+    @keyframes fireflyGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .firefly-twinkle {
+      animation: fireflyGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Animated Little Boy Wake-Up Stretch Keyframes */
+    @keyframes boyReachLeftArm {
+      0%, 100% { transform: rotate(0deg); }
+      35%, 70% { transform: rotate(138deg) translateY(-3px); }
+    }
+    @keyframes boyReachRightArm {
+      0%, 100% { transform: rotate(0deg); }
+      35%, 70% { transform: rotate(-138deg) translateY(-3px); }
+    }
+    @keyframes boyReachBody {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      35%, 70% { transform: translateY(-7px) scaleY(1.04); }
+    }
+    .anim-boy-reach .boy-arm-left {
+      transform-origin: 78px 94px;
+      animation: boyReachLeftArm 2.4s ease-in-out infinite;
+    }
+    .anim-boy-reach .boy-arm-right {
+      transform-origin: 122px 94px;
+      animation: boyReachRightArm 2.4s ease-in-out infinite;
+    }
+    .anim-boy-reach .boy-upper-body {
+      transform-origin: 100px 140px;
+      animation: boyReachBody 2.4s ease-in-out infinite;
+    }
+
+    @keyframes boyTurtleShoulders {
+      0%, 100% { transform: translateY(0px); }
+      35%, 65% { transform: translateY(-13px); }
+    }
+    @keyframes boyTurtleHead {
+      0%, 100% { transform: translateY(0px); }
+      35%, 65% { transform: translateY(6px); }
+    }
+    .anim-boy-turtle .boy-shoulders-arms {
+      animation: boyTurtleShoulders 2.4s ease-in-out infinite;
+    }
+    .anim-boy-turtle .boy-head-group {
+      animation: boyTurtleHead 2.4s ease-in-out infinite;
+    }
+
+    @keyframes boyShakeWiggle {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      20% { transform: rotate(-6deg) translateX(-4px); }
+      40% { transform: rotate(6deg) translateX(4px); }
+      60% { transform: rotate(-5deg) translateX(-3px); }
+      80% { transform: rotate(5deg) translateX(3px); }
+    }
+    @keyframes boyShakeLeftArm {
+      0%, 100% { transform: rotate(25deg); }
+      25% { transform: rotate(65deg); }
+      50% { transform: rotate(15deg); }
+      75% { transform: rotate(60deg); }
+    }
+    @keyframes boyShakeRightArm {
+      0%, 100% { transform: rotate(-25deg); }
+      25% { transform: rotate(-65deg); }
+      50% { transform: rotate(-15deg); }
+      75% { transform: rotate(-60deg); }
+    }
+    .anim-boy-shake .boy-whole {
+      transform-origin: 100px 168px;
+      animation: boyShakeWiggle 0.9s ease-in-out infinite;
+    }
+    .anim-boy-shake .boy-arm-left {
+      transform-origin: 78px 94px;
+      animation: boyShakeLeftArm 0.6s ease-in-out infinite;
+    }
+    .anim-boy-shake .boy-arm-right {
+      transform-origin: 122px 94px;
+      animation: boyShakeRightArm 0.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="meadow-canvas-bg flex flex-col min-h-screen w-full">
+
+  <!-- Pastel Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- =========================================================================
+       HEADER: BRANDING + SOUND TOGGLE
+       ========================================================================= -->
+  <header class="w-full bg-white/90 backdrop-blur-md border-b-4 border-amber-100/80 px-3 sm:px-6 py-3 shadow-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Emblem & Title -->
+      <div class="flex items-center gap-3">
+        <!-- Custom Rainbow Bridge SVG Emblem -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sky-50 border-3 border-sky-200 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M8 46C8 27.2223 18.7452 12 32 12C45.2548 12 56 27.2223 56 46" stroke="#F4A28C" stroke-width="6" stroke-linecap="round"/>
+            <path d="M15 46C15 31.0883 22.6112 19 32 19C41.3888 19 49 31.0883 49 46" stroke="#F6D365" stroke-width="6" stroke-linecap="round"/>
+            <path d="M22 46C22 34.9543 26.4772 26 32 26C37.5228 26 42 34.9543 42 46" stroke="#7FB08E" stroke-width="6" stroke-linecap="round"/>
+            <path d="M28 46C28 38.8203 29.7909 33 32 33C34.2091 33 36 38.8203 36 46" stroke="#7BB8D8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="14" cy="50" r="4" fill="#7FB08E"/>
+            <circle cx="50" cy="50" r="4" fill="#7FB08E"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight text-slate-800 leading-tight">
+            Bridges of Possibilities
+          </h1>
+          <p class="text-sm sm:text-base font-bold text-emerald-700">
+            Daily Helper Toolkit
+          </p>
+        </div>
+      </div>
+
+      <!-- Sound On/Off Toggle Button -->
+      <button id="btn-sound-toggle" onclick="toggleAudio()" aria-label="Toggle Sound" class="btn-tactile btn-butter px-4 sm:px-5 text-base sm:text-lg shrink-0">
+        <span id="sound-emoji" class="text-2xl">🔊</span>
+        <span id="sound-text" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+
+    <!-- =========================================================================
+         3 BIG ILLUSTRATED NAVIGATION TABS
+         ========================================================================= -->
+    <nav class="max-w-5xl mx-auto grid grid-cols-3 gap-2 sm:gap-4 mt-3" aria-label="Toolkit Modules">
+      <!-- Tab 1: Routine & Star Jar -->
+      <button id="tab-routine" onclick="switchModule('routine')" class="btn-tactile btn-butter px-2 sm:px-4 py-2 text-sm sm:text-lg flex-col sm:flex-row leading-tight">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+          <path d="M18 4L21.8 11.8L30.4 13L24.2 19L25.7 27.6L18 23.5L10.3 27.6L11.8 19L5.6 13L14.2 11.8L18 4Z" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span>Routine &amp; Star Jar</span>
+      </button>
+
+      <!-- Tab 2: Visual Timer -->
+      <button id="tab-timer" onclick="switchModule('timer')" class="btn-tactile btn-cream px-2 sm:px-4 py-2 text-sm sm:text-lg flex-col sm:flex-row leading-tight">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="20" r="11" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+          <path d="M15 5H21M18 5V9M18 20L23 15" stroke="#0369A1" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Visual Timer</span>
+      </button>
+
+      <!-- Tab 3: Calming Corner -->
+      <button id="tab-calming" onclick="switchModule('calming')" class="btn-tactile btn-cream px-2 sm:px-4 py-2 text-sm sm:text-lg flex-col sm:flex-row leading-tight">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+          <path d="M18 30C18 30 7 22.8 7 14.5C7 10.9 9.9 8 13.5 8C15.6 8 17.4 9 18 10.5C18.6 9 20.4 8 22.5 8C26.1 8 29 10.9 29 14.5C29 22.8 18 30 18 30Z" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span>Calming Corner</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       MAIN MODULE WORKSPACE
+       ========================================================================= -->
+  <main class="flex-1 w-full max-w-5xl mx-auto p-3 sm:p-6">
+
+    <!-- =======================================================================
+         MODULE 1: INTERACTIVE VISUAL ROUTINE & STAR JAR
+         ======================================================================= -->
+    <section id="module-routine" class="space-y-5">
+      <!-- Routine Switcher (Morning vs Bedtime) + Reset Jar Button -->
+      <div class="bg-white/95 border-3 border-amber-200 rounded-3xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 flex-1">
+          <button id="btn-routine-morning" onclick="setRoutineType('morning')" class="btn-tactile btn-butter px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial">
+            ☀️ Morning Routine
+          </button>
+          <button id="btn-routine-bedtime" onclick="setRoutineType('bedtime')" class="btn-tactile btn-cream px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial">
+            🌙 Bedtime Routine
+          </button>
+        </div>
+
+        <button onclick="resetRoutineJar()" class="btn-tactile btn-coral px-4 sm:px-5 text-base sm:text-lg shrink-0">
+          🔄 Reset Jar
+        </button>
+      </div>
+
+      <!-- Full-Jar Celebration Banner (Appears when 5/5 stars are earned) -->
+      <div id="routine-celebration" class="hidden bg-gradient-to-r from-amber-100 via-yellow-100 to-emerald-100 border-4 border-amber-300 rounded-3xl p-4 sm:p-5 text-center shadow-md">
+        <div class="text-2xl sm:text-3xl font-black text-slate-800">
+          🌟🎉 Star Jar Full! You Finished Every Step! 🎉🌟
+        </div>
+        <p class="text-base sm:text-lg font-bold text-slate-700 mt-1">
+          Way to go! Tap <span class="underline">Reset Jar</span> anytime to play again.
+        </p>
+      </div>
+
+      <!-- Main Grid: 5 Routine Step Cards + Giant Glass Star Jar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <!-- Left/Top: 5 Big Illustrated Step Cards -->
+        <div class="lg:col-span-7 space-y-3 flex flex-col justify-between">
+          <p class="text-base sm:text-lg font-extrabold text-slate-600 px-1">
+            Tap each picture when you finish a step! 👇
+          </p>
+          <div id="routine-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 flex-1">
+            <!-- Dynamically populated with 5 routine step cards -->
+          </div>
+        </div>
+
+        <!-- Right/Bottom: Bold Centerpiece Glass Star Jar -->
+        <div class="lg:col-span-5 bg-white/95 border-4 border-sky-200 rounded-[2rem] p-5 sm:p-6 flex flex-col items-center justify-between shadow-md">
+          <div class="text-center">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800">My Star Jar</h2>
+            <p id="jar-counter-label" class="text-base sm:text-lg font-extrabold text-sky-700 bg-sky-50 border-2 border-sky-200 rounded-full px-4 py-1 mt-1 inline-block">
+              0 of 5 Stars Earned
+            </p>
+          </div>
+
+          <!-- Large Centerpiece Glass Jar SVG (260-320px wide, 340-400px tall on desktop/tablet) -->
+          <div class="my-3 w-[250px] h-[320px] sm:w-[290px] sm:h-[370px] md:w-[310px] md:h-[395px] flex items-center justify-center shrink-0">
+            <svg id="star-jar-svg" viewBox="0 0 260 330" class="w-full h-full overflow-visible drop-shadow-sm">
+              <defs>
+                <!-- Soft Pastel Glass Gradient -->
+                <linearGradient id="glassJarBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#F8FAFC" stop-opacity="0.82"/>
+                  <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.88"/>
+                </linearGradient>
+                <!-- Warm Golden Star Gradient -->
+                <linearGradient id="goldStarFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="55%" stop-color="#FACC15"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Pastel Wooden/Cork Lid -->
+              <rect x="64" y="8" width="132" height="30" rx="14" fill="#F3D098" stroke="#C58F4B" stroke-width="4.5"/>
+              <path d="M78 16H182" stroke="#FFFBEB" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+
+              <!-- Glass Jar Neck Collar -->
+              <rect x="76" y="36" width="108" height="16" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3.5"/>
+
+              <!-- Cute Pastel Ribbon & Hanging Heart/Star Tag Around Neck -->
+              <path d="M74 46Q130 56 186 46" stroke="#F4A28C" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <path d="M158 48L148 68M164 48L174 67" stroke="#F4A28C" stroke-width="5" stroke-linecap="round"/>
+              <g transform="translate(161, 69) rotate(8)">
+                <rect x="-15" y="-12" width="30" height="24" rx="7" fill="#FFFBEB" stroke="#D47A63" stroke-width="2.5"/>
+                <path d="M0 -6L1.9 -2L6.2 -1.4L3.1 1.6L3.8 5.9L0 3.9L-3.8 5.9L-3.1 1.6L-6.2 -1.4L-1.9 -2Z" fill="#FACC15"/>
+              </g>
+
+              <!-- Wide Rounded Glass Jar Body -->
+              <path d="M68 52H192L218 86C224 94 227 104 227 114V276C227 299.196 208.196 318 185 318H75C51.804 318 33 299.196 33 276V114C33 104 36 94 42 86L68 52Z"
+                fill="url(#glassJarBodyGrad)" stroke="#6BA9CA" stroke-width="6"/>
+
+              <!-- Inner Jar Rim & Base Thickness -->
+              <path d="M52 296C62 304 74 307 88 307H172C186 307 198 304 208 296" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+              <!-- Clear Glossy Glass Highlights -->
+              <path d="M54 108V266" stroke="white" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+              <path d="M72 94L59 112" stroke="white" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+              <path d="M206 116V172" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+              <!-- 5 Large Dotted Star Placeholder Slots inside Jar -->
+              <g opacity="0.32" stroke="#64748B" stroke-width="3" stroke-dasharray="5 5" fill="none">
+                <circle cx="88" cy="262" r="29"/>
+                <circle cx="172" cy="262" r="29"/>
+                <circle cx="130" cy="202" r="29"/>
+                <circle cx="88" cy="140" r="29"/>
+                <circle cx="172" cy="140" r="29"/>
+              </g>
+
+              <!-- Earned Glowing Gold Stars Layer -->
+              <g id="jar-stars-layer"></g>
+            </svg>
+          </div>
+
+          <div class="text-center text-sm sm:text-base font-extrabold text-slate-600">
+            Every step drops a big glowing star inside! ✨
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================================
+         MODULE 2: VISUAL TRANSITION TIMER (NO STRESSFUL NUMBERS)
+         ======================================================================= -->
+    <section id="module-timer" class="hidden space-y-5">
+      <!-- Caregiver Duration Presets, Character Picker & Controls -->
+      <div class="bg-white/95 border-3 border-sky-200 rounded-3xl p-4 shadow-sm space-y-4">
+        <!-- Character Picker Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-slate-100">
+          <span class="text-base sm:text-lg font-extrabold text-slate-700">1. Pick Your Friend:</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="char-bluey" onclick="selectTimerCharacter('bluey')" class="btn-tactile btn-sky px-4 text-base sm:text-lg">
+              🐶 Bluey
+            </button>
+            <button id="char-rumi" onclick="selectTimerCharacter('rumi')" class="btn-tactile btn-cream px-4 text-base sm:text-lg">
+              💜 Rumi
+            </button>
+            <button id="char-minecraft" onclick="selectTimerCharacter('minecraft')" class="btn-tactile btn-cream px-4 text-base sm:text-lg">
+              ⛏️ Minecraft
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-extrabold text-slate-700">2. Pick Transition Time:</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="preset-120" onclick="selectTimerPreset(120, '2 Minutes')" class="btn-tactile btn-sky px-4 text-base sm:text-lg">
+              2 Min
+            </button>
+            <button id="preset-300" onclick="selectTimerPreset(300, '5 Minutes')" class="btn-tactile btn-cream px-4 text-base sm:text-lg">
+              5 Min
+            </button>
+            <button id="preset-600" onclick="selectTimerPreset(600, '10 Minutes')" class="btn-tactile btn-cream px-4 text-base sm:text-lg">
+              10 Min
+            </button>
+            <button id="preset-15" onclick="selectTimerPreset(15, '15 Sec Preview')" class="btn-tactile btn-cream px-4 text-base sm:text-lg">
+              ⚡ 15 Sec Preview
+            </button>
+          </div>
+        </div>
+
+        <!-- Big Start / Pause / Reset Action Buttons -->
+        <div class="grid grid-cols-3 gap-3 pt-1">
+          <button id="btn-timer-start" onclick="startVisualTimer()" class="btn-tactile btn-sage text-lg sm:text-xl">
+            ▶️ Start
+          </button>
+          <button id="btn-timer-pause" onclick="pauseVisualTimer()" class="btn-tactile btn-butter text-lg sm:text-xl">
+            ⏸️ Pause
+          </button>
+          <button id="btn-timer-reset" onclick="resetVisualTimer()" class="btn-tactile btn-coral text-lg sm:text-xl">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Meadow Path Scene (Zero Countdown Numbers!) -->
+      <div class="bg-white/95 border-4 border-emerald-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+        <!-- Gentle Status Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-4 py-3">
+          <div class="flex items-center gap-2">
+            <span id="timer-char-emoji" class="text-2xl">🐶</span>
+            <span id="timer-status-message" class="text-lg sm:text-2xl font-black text-slate-800">
+              Ready to walk to the Backyard House! (2 Minutes)
+            </span>
+          </div>
+          <span id="timer-milestone-badge" class="hidden bg-amber-200 text-amber-950 font-black px-4 py-1 rounded-full text-base sm:text-lg animate-bounce">
+            🌟 Halfway there!
+          </span>
+        </div>
+
+        <!-- Wide Illustrated SVG Meadow Path -->
+        <div id="meadow-scene-container" class="w-full rounded-3xl overflow-hidden border-3 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 transition-colors duration-300">
+          <svg id="meadow-svg" viewBox="0 0 800 280" class="w-full h-auto block">
+            <!-- Dynamic Character World Background (Sky, Hills, Props) -->
+            <g id="timer-world-bg"></g>
+
+            <!-- Base Dirt/Stone Walking Trail -->
+            <line id="timer-trail-base" x1="80" y1="218" x2="680" y2="218" stroke="#E2E8F0" stroke-width="22" stroke-linecap="round"/>
+            <line id="timer-trail-dashes" x1="80" y1="218" x2="680" y2="218" stroke="#CBD5E1" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
+
+            <!-- Soft Rainbow Trail Behind Walker (Dynamically Grows from x=80 to x=680) -->
+            <defs>
+              <linearGradient id="rainbowTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F4A28C"/>
+                <stop offset="33%" stop-color="#F6D365"/>
+                <stop offset="66%" stop-color="#7FB08E"/>
+                <stop offset="100%" stop-color="#7BB8D8"/>
+              </linearGradient>
+            </defs>
+            <line id="bunny-rainbow-trail" x1="80" y1="218" x2="80" y2="218" stroke="url(#rainbowTrailGrad)" stroke-width="22" stroke-linecap="round"/>
+
+            <!-- Halfway Flag Marker (50% = x=380) -->
+            <g transform="translate(380, 165)">
+              <line x1="0" y1="0" x2="0" y2="42" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M0 2L26 11L0 20Z" fill="#F6D365" stroke="#D4AC3B" stroke-width="2"/>
+            </g>
+
+            <!-- Dynamic Character World Destination Building (Right Side at x=645) -->
+            <g id="timer-world-dest" transform="translate(645, 118)"></g>
+
+            <!-- Walking Character Sprite (Translates smoothly from x=80 to x=670) -->
+            <g id="bunny-walker" transform="translate(80, 175)">
+              <g id="bunny-sprite-inner">
+                <!-- Populated dynamically by selectTimerCharacter() -->
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================================
+         MODULE 3: TACTILE CALMING & FEELINGS CORNER
+         ======================================================================= -->
+    <section id="module-calming" class="hidden space-y-5">
+      <!-- Feeling Check-In Prompt & 4 Big Illustrated Cards -->
+      <div class="bg-white/95 border-3 border-purple-200 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+        <h2 class="text-xl sm:text-2xl font-black text-center text-slate-800">
+          How does your body feel right now? 💛
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <!-- Feeling 1: Wiggly & Fast -> Sensory Bubble Wrap -->
+          <button id="feel-wiggly" onclick="selectCalmingTool('wiggly')" class="btn-tactile btn-coral p-3 flex-col h-auto min-h-[116px] text-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" fill="#FFFBEB" stroke="#9A3412" stroke-width="3"/>
+              <path d="M10 14C14 10 18 10 22 14M26 14C30 10 34 10 38 14" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="18" cy="22" r="2.5" fill="#2D3748"/>
+              <circle cx="30" cy="22" r="2.5" fill="#2D3748"/>
+              <path d="M16 30Q24 37 32 30" stroke="#2D3748" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="text-base sm:text-lg font-black leading-tight">Wiggly &amp; Fast</span>
+          </button>
+
+          <!-- Feeling 2: Frustrated / Mad -> Glowing Infinity Breathing Loop -->
+          <button id="feel-frustrated" onclick="selectCalmingTool('frustrated')" class="btn-tactile btn-cream p-3 flex-col h-auto min-h-[116px] text-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" fill="#FEE2E2" stroke="#B91C1C" stroke-width="3"/>
+              <path d="M14 18L20 21M34 18L28 21" stroke="#7F1D1D" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="18" cy="24" r="2.5" fill="#2D3748"/>
+              <circle cx="30" cy="24" r="2.5" fill="#2D3748"/>
+              <path d="M17 34Q24 28 31 34" stroke="#7F1D1D" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="text-base sm:text-lg font-black leading-tight">Frustrated / Mad</span>
+          </button>
+
+          <!-- Feeling 3: Overwhelmed / Loud -> Quiet Firefly & Rain Jar -->
+          <button id="feel-overwhelmed" onclick="selectCalmingTool('overwhelmed')" class="btn-tactile btn-cream p-3 flex-col h-auto min-h-[116px] text-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" fill="#EDE9FE" stroke="#5B21B6" stroke-width="3"/>
+              <path d="M15 22Q18 19 21 22M27 22Q30 19 33 22" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="24" cy="31" rx="5" ry="3.5" fill="#7C3AED" opacity="0.5"/>
+            </svg>
+            <span class="text-base sm:text-lg font-black leading-tight">Overwhelmed / Loud</span>
+          </button>
+
+          <!-- Feeling 4: Sleepy / Low Battery -> Gentle Wake-Up Stretch -->
+          <button id="feel-sleepy" onclick="selectCalmingTool('sleepy')" class="btn-tactile btn-cream p-3 flex-col h-auto min-h-[116px] text-center">
+            <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="18" fill="#E0F2FE" stroke="#0369A1" stroke-width="3"/>
+              <path d="M14 23Q18 26 21 23M27 23Q30 26 34 23" stroke="#2D3748" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M20 32H28" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+              <text x="33" y="14" font-size="10" font-weight="900" fill="#0369A1">zZ</text>
+            </svg>
+            <span class="text-base sm:text-lg font-black leading-tight">Sleepy / Low Battery</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TOOL A: SENSORY BUBBLE WRAP (4x5 Grid) -->
+      <div id="tool-wiggly" class="bg-white/95 border-4 border-rose-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">🫧 Sensory Bubble Wrap</h3>
+            <p class="text-sm sm:text-base font-bold text-slate-600">Tap or slide your finger across the bubbles to pop them!</p>
+          </div>
+          <button onclick="buildBubbleWrapGrid()" class="btn-tactile btn-coral px-5 text-base sm:text-lg">
+            ✨ New Bubble Sheet
+          </button>
+        </div>
+
+        <div id="bubble-wrap-grid" class="grid grid-cols-5 gap-3 sm:gap-4 max-w-xl mx-auto p-3 sm:p-5 bg-rose-50/70 rounded-3xl border-3 border-rose-200 touch-none">
+          <!-- 20 pastel bubbles (4 rows x 5 cols) injected by JS -->
+        </div>
+      </div>
+
+      <!-- SUB-TOOL B: GLOWING INFINITY BREATHING LOOP -->
+      <div id="tool-frustrated" class="hidden bg-white/95 border-4 border-sky-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3 text-center">
+        <div class="space-y-1">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800">♾️ Glowing Infinity Breathing Loop</h3>
+          <p class="text-sm sm:text-base font-bold text-slate-600">Trace the figure-8 path with your finger and breathe with the glowing firefly</p>
+        </div>
+
+        <div id="infinity-prompt-pill" class="inline-block bg-sky-100 border-3 border-sky-300 text-sky-950 font-black text-xl sm:text-2xl px-6 py-2 rounded-full">
+          Breathe In Slowly... 🌸
+        </div>
+
+        <div class="w-full max-w-2xl mx-auto rounded-3xl bg-slate-900 border-4 border-sky-300 overflow-hidden relative touch-none">
+          <canvas id="infinity-canvas" class="w-full h-64 sm:h-72 block cursor-pointer"></canvas>
+        </div>
+      </div>
+
+      <!-- SUB-TOOL C: QUIET FIREFLY & RAIN JAR -->
+      <div id="tool-overwhelmed" class="hidden bg-white/95 border-4 border-purple-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">✨ Quiet Firefly &amp; Rain Jar</h3>
+            <p class="text-sm sm:text-base font-bold text-slate-600">Tap the slow fireflies to make them glow softly, or turn on gentle rain</p>
+          </div>
+          <button id="btn-rain-toggle" onclick="toggleRainNoise()" class="btn-tactile btn-lavender px-5 text-base sm:text-lg">
+            🌧️ Gentle Rain: Off
+          </button>
+        </div>
+
+        <div class="w-full max-w-2xl mx-auto rounded-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-4 border-indigo-300 overflow-hidden relative">
+          <canvas id="firefly-canvas" class="w-full h-64 sm:h-72 block cursor-pointer"></canvas>
+        </div>
+      </div>
+
+      <!-- SUB-TOOL D: GENTLE WAKE-UP STRETCH GUIDE -->
+      <div id="tool-sleepy" class="hidden bg-white/95 border-4 border-emerald-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="text-center">
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800">🌱 Gentle Wake-Up Stretches</h3>
+          <p class="text-sm sm:text-base font-bold text-slate-600">Tap a move card below to watch Leo do the stretch with you!</p>
+        </div>
+
+        <!-- Interactive Little Boy Character Stage -->
+        <div class="bg-gradient-to-b from-sky-50 via-amber-50/60 to-emerald-50 border-3 border-amber-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+          <!-- Animated Little Boy SVG -->
+          <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-white/95 border-3 border-sky-200 shadow-inner flex items-center justify-center shrink-0 relative overflow-hidden">
+            <svg id="stretch-boy-svg" viewBox="0 0 200 190" class="w-full h-full">
+              <!-- Soft Meadow Floor Shadow -->
+              <ellipse cx="100" cy="172" rx="44" ry="9" fill="#CBD5E1" opacity="0.6"/>
+
+              <!-- Sparkles shown during Big Sky Reach -->
+              <g id="boy-reach-stars" class="hidden">
+                <path d="M44 26L47 33L54 34L49 39L50 46L44 42L38 46L39 39L34 34L41 33Z" fill="#FACC15"/>
+                <path d="M156 26L159 33L166 34L161 39L162 46L156 42L150 46L151 39L146 34L153 33Z" fill="#FACC15"/>
+              </g>
+
+              <!-- Wiggle Motion Lines shown during Happy Shake Out -->
+              <g id="boy-shake-lines" class="hidden" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none">
+                <path d="M36 74Q30 86 36 98"/>
+                <path d="M164 74Q170 86 164 98"/>
+              </g>
+
+              <g class="boy-whole">
+                <!-- Legs & Sneakers (Grounded) -->
+                <rect x="81" y="132" width="14" height="28" rx="6" fill="#FDE6D8" stroke="#78350F" stroke-width="3"/>
+                <rect x="105" y="132" width="14" height="28" rx="6" fill="#FDE6D8" stroke="#78350F" stroke-width="3"/>
+                <!-- Shorts -->
+                <path d="M77 122H123L121 140H103L100 133L97 140H79L77 122Z" fill="#475569" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Cozy Sneakers -->
+                <rect x="75" y="156" width="22" height="12" rx="6" fill="#7BB8D8" stroke="#1E293B" stroke-width="3"/>
+                <rect x="103" y="156" width="22" height="12" rx="6" fill="#7BB8D8" stroke="#1E293B" stroke-width="3"/>
+
+                <!-- Upper Body Group -->
+                <g class="boy-upper-body">
+                  <!-- Torso (Pastel Sage T-Shirt with Sunshine Stripe) -->
+                  <rect x="77" y="84" width="46" height="42" rx="14" fill="#8FC09E" stroke="#3F624A" stroke-width="3.2"/>
+                  <rect x="79" y="101" width="42" height="8" fill="#FEF08A"/>
+
+                  <!-- Shoulders & Arms Group (Animates for Reach, Turtle Squeeze & Shake) -->
+                  <g class="boy-shoulders-arms">
+                    <!-- Left Arm -->
+                    <g class="boy-arm-left">
+                      <rect x="63" y="88" width="16" height="36" rx="8" fill="#FDE6D8" stroke="#78350F" stroke-width="3"/>
+                      <path d="M63 94C63 89 67 86 71 86C75 86 79 89 79 94V101H63V94Z" fill="#8FC09E" stroke="#3F624A" stroke-width="3"/>
+                    </g>
+                    <!-- Right Arm -->
+                    <g class="boy-arm-right">
+                      <rect x="121" y="88" width="16" height="36" rx="8" fill="#FDE6D8" stroke="#78350F" stroke-width="3"/>
+                      <path d="M121 94C121 89 125 86 129 86C133 86 137 89 137 94V101H121V94Z" fill="#8FC09E" stroke="#3F624A" stroke-width="3"/>
+                    </g>
+                  </g>
+
+                  <!-- Head & Tousled Hair Group -->
+                  <g class="boy-head-group">
+                    <!-- Ears -->
+                    <circle cx="73" cy="60" r="6.5" fill="#FDE6D8" stroke="#78350F" stroke-width="2.8"/>
+                    <circle cx="127" cy="60" r="6.5" fill="#FDE6D8" stroke="#78350F" stroke-width="2.8"/>
+                    <!-- Face -->
+                    <circle cx="100" cy="58" r="26" fill="#FDE6D8" stroke="#78350F" stroke-width="3.2"/>
+                    <!-- Tousled Brown Hair -->
+                    <path d="M74 54C73 36 86 26 101 26C116 26 128 36 126 54C121 46 114 43 107 46C101 41 93 41 87 46C81 44 77 48 74 54Z" fill="#6B4423" stroke="#451A03" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Friendly Eyes & Rosy Cheeks -->
+                    <circle cx="90" cy="58" r="3.4" fill="#1E293B"/>
+                    <circle cx="91" cy="57" r="1.2" fill="white"/>
+                    <circle cx="110" cy="58" r="3.4" fill="#1E293B"/>
+                    <circle cx="111" cy="57" r="1.2" fill="white"/>
+                    <circle cx="83" cy="64" r="3.8" fill="#FDA4AF" opacity="0.7"/>
+                    <circle cx="117" cy="64" r="3.8" fill="#FDA4AF" opacity="0.7"/>
+                    <!-- Happy Smile -->
+                    <path d="M92 67Q100 75 108 67" stroke="#78350F" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Stretch Coach Prompt & Body Battery Meter -->
+          <div class="flex-1 text-center sm:text-left space-y-2.5 max-w-md">
+            <div class="inline-flex items-center gap-2 bg-white border-2 border-amber-300 rounded-full px-3.5 py-1 text-sm font-black text-amber-900">
+              <span>🔋 Body Battery:</span>
+              <span id="boy-battery-label">Ready to Recharge!</span>
+            </div>
+            <h4 id="boy-active-title" class="text-2xl sm:text-3xl font-black text-slate-800">
+              Tap a stretch card below! 👇
+            </h4>
+            <p id="boy-active-desc" class="text-base sm:text-lg font-bold text-slate-600">
+              Leo will show you the movement so you can stretch together!
+            </p>
+            <button onclick="stopBoyStretch()" id="btn-boy-rest" class="hidden btn-tactile btn-cream px-4 py-2 min-h-[48px] text-sm sm:text-base">
+              😌 Take a Breath / Rest
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Tappable Stretch Movement Cards with Little Boy Pose Thumbnails -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Stretch 1: Big Sky Reach -->
+          <button id="stretch-card-reach" onclick="triggerBoyStretch('reach', this)" class="btn-tactile btn-butter p-4 flex-col h-auto text-center space-y-2">
+            <div class="w-24 h-24 rounded-2xl bg-white/95 border-2 border-amber-200 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-20 h-20">
+                <path d="M22 18L24 23L29 24L25 27L26 32L22 29L18 32L19 27L15 24L20 23Z" fill="#FACC15"/>
+                <path d="M78 18L80 23L85 24L81 27L82 32L78 29L74 32L75 27L71 24L76 23Z" fill="#FACC15"/>
+                <!-- Arms Reaching Up -->
+                <rect x="30" y="22" width="10" height="28" rx="5" transform="rotate(-15 35 36)" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <rect x="60" y="22" width="10" height="28" rx="5" transform="rotate(15 65 36)" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <!-- Torso & Legs -->
+                <rect x="37" y="48" width="26" height="24" rx="8" fill="#8FC09E" stroke="#3F624A" stroke-width="2.5"/>
+                <rect x="40" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <rect x="52" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <!-- Head -->
+                <circle cx="50" cy="34" r="14" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <path d="M36 32C36 22 43 17 50 17C57 17 64 22 64 32C59 27 41 27 36 32Z" fill="#6B4423"/>
+                <circle cx="45" cy="34" r="2" fill="#1E293B"/>
+                <circle cx="55" cy="34" r="2" fill="#1E293B"/>
+                <path d="M46 39Q50 43 54 39" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-xl font-black text-slate-800">1. Big Sky Reach</div>
+            <p class="text-sm font-bold text-slate-700">Reach both hands high up to tickle the clouds!</p>
+          </button>
+
+          <!-- Stretch 2: Turtle Shoulder Squeeze -->
+          <button id="stretch-card-turtle" onclick="triggerBoyStretch('turtle', this)" class="btn-tactile btn-sage p-4 flex-col h-auto text-center space-y-2">
+            <div class="w-24 h-24 rounded-2xl bg-white/95 border-2 border-emerald-200 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-20 h-20">
+                <!-- Upward Shrug Arrows -->
+                <path d="M26 42V28M26 28L21 33M26 28L31 33" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M74 42V28M74 28L69 33M74 28L79 33" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- High Shrugged Shoulders & Torso -->
+                <rect x="33" y="42" width="34" height="30" rx="10" fill="#8FC09E" stroke="#3F624A" stroke-width="2.5"/>
+                <rect x="40" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <rect x="52" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <!-- Head Tucked Cozy Between Shoulders -->
+                <circle cx="50" cy="38" r="14" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <path d="M36 36C36 26 43 21 50 21C57 21 64 26 64 36C59 31 41 31 36 36Z" fill="#6B4423"/>
+                <circle cx="45" cy="38" r="2" fill="#1E293B"/>
+                <circle cx="55" cy="38" r="2" fill="#1E293B"/>
+                <path d="M46 43Q50 47 54 43" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-xl font-black text-slate-800">2. Turtle Shoulder Squeeze</div>
+            <p class="text-sm font-bold text-slate-700">Pull shoulders up to your ears like hiding in a shell!</p>
+          </button>
+
+          <!-- Stretch 3: Happy Shake Out -->
+          <button id="stretch-card-shake" onclick="triggerBoyStretch('shake', this)" class="btn-tactile btn-sky p-4 flex-col h-auto text-center space-y-2">
+            <div class="w-24 h-24 rounded-2xl bg-white/95 border-2 border-sky-200 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-20 h-20">
+                <!-- Wiggle Waves -->
+                <path d="M18 46Q14 54 18 62M82 46Q86 54 82 62" stroke="#0284C7" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Wiggling Outstretched Arms -->
+                <rect x="22" y="48" width="18" height="9" rx="4.5" transform="rotate(-20 31 52)" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <rect x="60" y="48" width="18" height="9" rx="4.5" transform="rotate(20 69 52)" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <!-- Torso & Legs -->
+                <rect x="37" y="48" width="26" height="24" rx="8" fill="#8FC09E" stroke="#3F624A" stroke-width="2.5"/>
+                <rect x="40" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <rect x="52" y="72" width="8" height="16" rx="4" fill="#475569"/>
+                <!-- Head -->
+                <circle cx="50" cy="34" r="14" fill="#FDE6D8" stroke="#78350F" stroke-width="2.5"/>
+                <path d="M36 32C36 22 43 17 50 17C57 17 64 22 64 32C59 27 41 27 36 32Z" fill="#6B4423"/>
+                <circle cx="45" cy="34" r="2" fill="#1E293B"/>
+                <circle cx="55" cy="34" r="2" fill="#1E293B"/>
+                <path d="M45 39Q50 45 55 39" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="text-xl font-black text-slate-800">3. Happy Shake Out</div>
+            <p class="text-sm font-bold text-slate-700">Wiggle your arms, hands, and body like a wet puppy!</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API ENGINE (Gentle Harp Chimes, Bubble Pops & Soft Rain)
+       ========================================================================= */
+    let isSoundOn = true;
+    let audioCtx = null;
+    let rainNode = null;
+    let rainGain = null;
+    let isRainPlaying = false;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudio() {
+      isSoundOn = !isSoundOn;
+      const emoji = document.getElementById('sound-emoji');
+      const text = document.getElementById('sound-text');
+      const btn = document.getElementById('btn-sound-toggle');
+
+      if (isSoundOn) {
+        ensureAudioContext();
+        emoji.textContent = '🔊';
+        text.textContent = 'Sound On';
+        btn.classList.remove('btn-cream');
+        btn.classList.add('btn-butter');
+        playHarpNote(523.25);
+        if (isRainPlaying && rainGain) {
+          rainGain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.2);
+        }
+      } else {
+        emoji.textContent = '🔇';
+        text.textContent = 'Muted';
+        btn.classList.remove('btn-butter');
+        btn.classList.add('btn-cream');
+        if (rainGain && audioCtx) {
+          rainGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.1);
+        }
+      }
+    }
+
+    // Pleasant ascending harp/chime note
+    function playHarpNote(freq = 523.25, duration = 0.55) {
+      if (!isSoundOn) return;
+      try {
+        ensureAudioContext();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    // Soothing wind-chime arpeggio chord
+    function playWindChimeChord() {
+      if (!isSoundOn) return;
+      const chord = [523.25, 659.25, 783.99, 987.77, 1046.50]; // Cmaj9
+      chord.forEach((freq, i) => {
+        setTimeout(() => playHarpNote(freq, 0.9), i * 110);
+      });
+    }
+
+    // Tactile bubble wrap pop
+    function playBubblePop() {
+      if (!isSoundOn) return;
+      try {
+        ensureAudioContext();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const startFreq = 360 + Math.random() * 180;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(startFreq * 1.9, now + 0.09);
+
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } catch (e) {}
+    }
+
+    // Synthesized Pink-Filtered Gentle Rain Noise
+    function toggleRainNoise() {
+      ensureAudioContext();
+      const btn = document.getElementById('btn-rain-toggle');
+
+      if (!isRainPlaying) {
+        isRainPlaying = true;
+        btn.textContent = '🌧️ Gentle Rain: On';
+        btn.classList.remove('btn-lavender');
+        btn.classList.add('btn-sky');
+
+        if (!rainNode && audioCtx) {
+          const bufferSize = audioCtx.sampleRate * 3;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+            b6 = white * 0.115926;
+          }
+
+          rainNode = audioCtx.createBufferSource();
+          rainNode.buffer = buffer;
+          rainNode.loop = true;
+
+          // Lowpass filter for warm, cozy rainfall texture
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 950;
+
+          rainGain = audioCtx.createGain();
+          rainGain.gain.value = isSoundOn ? 0.08 : 0.0001;
+
+          rainNode.connect(filter);
+          filter.connect(rainGain);
+          rainGain.connect(audioCtx.destination);
+          rainNode.start();
+        } else if (rainGain) {
+          rainGain.gain.setTargetAtTime(isSoundOn ? 0.08 : 0.0001, audioCtx.currentTime, 0.25);
+        }
+      } else {
+        isRainPlaying = false;
+        btn.textContent = '🌧️ Gentle Rain: Off';
+        btn.classList.remove('btn-sky');
+        btn.classList.add('btn-lavender');
+        if (rainGain && audioCtx) {
+          rainGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+        }
+      }
+    }
+
+    /* =========================================================================
+       2. PASTEL CONFETTI SPARKLE BURST SYSTEM
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let sparkles = [];
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function burstPastelConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.4, count = 32) {
+      const palette = ['#F6D365', '#7BB8D8', '#7FB08E', '#F4A28C', '#B8A9E6'];
+      for (let i = 0; i < count; i++) {
+        sparkles.push({
+          x: originX,
+          y: originY,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 1.1) * 11,
+          r: 5 + Math.random() * 6,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          isStar: Math.random() > 0.45
+        });
+      }
+    }
+
+    function drawStarPolygon(ctx, cx, cy, outerR, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * outerR, -Math.sin((18 + i * 72) * Math.PI / 180) * outerR);
+        ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (outerR * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (outerR * 0.45));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.28;
+        s.alpha -= 0.018;
+        if (s.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        cCtx.save();
+        cCtx.globalAlpha = s.alpha;
+        if (s.isStar) {
+          drawStarPolygon(cCtx, s.x, s.y, s.r * 1.3, s.color);
+        } else {
+          cCtx.fillStyle = s.color;
+          cCtx.beginPath();
+          cCtx.arc(s.x, s.y, s.r * 0.7, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+    requestAnimationFrame(animateConfetti);
+
+    /* =========================================================================
+       3. TOP MODULE TAB NAVIGATION
+       ========================================================================= */
+    function switchModule(moduleName) {
+      ensureAudioContext();
+      playHarpNote(493.88, 0.35);
+
+      ['routine', 'timer', 'calming'].forEach(m => {
+        document.getElementById(`module-${m}`).classList.add('hidden');
+        const tab = document.getElementById(`tab-${m}`);
+        tab.classList.remove('btn-butter', 'btn-sky', 'btn-lavender');
+        tab.classList.add('btn-cream');
+      });
+
+      document.getElementById(`module-${moduleName}`).classList.remove('hidden');
+      const activeTab = document.getElementById(`tab-${moduleName}`);
+      activeTab.classList.remove('btn-cream');
+
+      if (moduleName === 'routine') activeTab.classList.add('btn-butter');
+      if (moduleName === 'timer') activeTab.classList.add('btn-sky');
+      if (moduleName === 'calming') {
+        activeTab.classList.add('btn-lavender');
+        resizeCalmingCanvases();
+      }
+    }
+
+    /* =========================================================================
+       4. MODULE 1: INTERACTIVE VISUAL ROUTINE & STAR JAR
+       ========================================================================= */
+    const ROUTINE_DATA = {
+      morning: [
+        {
+          id: 'potty',
+          label: 'Use the Potty',
+          color: 'btn-sky',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><rect x="26" y="14" width="28" height="22" rx="6" fill="white" stroke="#0369A1" stroke-width="3.5"/><path d="M22 38H58V48C58 58 50 66 40 66C30 66 22 58 22 48V38Z" fill="white" stroke="#0369A1" stroke-width="3.5"/><rect x="30" y="64" width="20" height="8" rx="3" fill="#BAE6FD" stroke="#0369A1" stroke-width="3"/></svg>`
+        },
+        {
+          id: 'wash-hands',
+          label: 'Wash Hands',
+          color: 'btn-sage',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><circle cx="34" cy="44" r="14" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/><circle cx="50" cy="34" r="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/><circle cx="26" cy="28" r="7" fill="white" stroke="#38BDF8" stroke-width="2.5"/><path d="M28 44C30 40 34 38 38 38" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'brush-teeth',
+          label: 'Brush Teeth',
+          color: 'btn-butter',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M24 26C24 18 32 16 40 20C48 16 56 18 56 26C56 38 52 60 46 60C42 60 42 46 40 46C38 46 38 60 34 60C28 60 24 38 24 26Z" fill="white" stroke="#D97706" stroke-width="3.5"/><path d="M52 16L54 20L58 21L54 23L52 27L50 23L46 21L50 20Z" fill="#FACC15"/></svg>`
+        },
+        {
+          id: 'get-dressed',
+          label: 'Get Dressed',
+          color: 'btn-coral',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M26 18L12 30L20 38L26 33V62H54V33L60 38L68 30L54 18H46C45 23 35 23 34 18H26Z" fill="#FFFBEB" stroke="#C2410C" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 38L40 44L46 38" stroke="#F4A28C" stroke-width="4" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'put-shoes',
+          label: 'Put on Shoes',
+          color: 'btn-lavender',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M16 54H64C66 54 68 51 66 47C63 41 53 38 45 36L38 24H22V44C18 46 14 49 16 54Z" fill="#EDE9FE" stroke="#6D28D9" stroke-width="3.5" stroke-linejoin="round"/><line x1="16" y1="54" x2="66" y2="54" stroke="#6D28D9" stroke-width="5" stroke-linecap="round"/></svg>`
+        }
+      ],
+      bedtime: [
+        {
+          id: 'bath',
+          label: 'Wash Face / Bath',
+          color: 'btn-sky',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M16 40H64V46C64 56 56 62 46 62H34C24 62 16 56 16 46V40Z" fill="white" stroke="#0369A1" stroke-width="3.5"/><circle cx="28" cy="32" r="7" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/><circle cx="40" cy="28" r="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/><circle cx="52" cy="33" r="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/></svg>`
+        },
+        {
+          id: 'pajamas',
+          label: 'Put on Pajamas',
+          color: 'btn-lavender',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M26 18L14 28L20 36L26 32V62H54V32L60 36L66 28L54 18H26Z" fill="#EDE9FE" stroke="#6D28D9" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 24L42 28L46 29L42 31L40 35L38 31L34 29L38 28Z" fill="#FACC15"/></svg>`
+        },
+        {
+          id: 'brush-bed',
+          label: 'Brush Teeth',
+          color: 'btn-butter',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M24 26C24 18 32 16 40 20C48 16 56 18 56 26C56 38 52 60 46 60C42 60 42 46 40 46C38 46 38 60 34 60C28 60 24 38 24 26Z" fill="white" stroke="#D97706" stroke-width="3.5"/><path d="M52 16L54 20L58 21L54 23L52 27L50 23L46 21L50 20Z" fill="#FACC15"/></svg>`
+        },
+        {
+          id: 'story',
+          label: 'Read a Story',
+          color: 'btn-sage',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><path d="M14 24C24 20 34 22 40 28C46 22 56 20 66 24V58C56 54 46 56 40 62C34 56 24 54 14 58V24Z" fill="#FFFBEB" stroke="#15803D" stroke-width="3.5" stroke-linejoin="round"/><line x1="40" y1="28" x2="40" y2="62" stroke="#15803D" stroke-width="3"/></svg>`
+        },
+        {
+          id: 'cozy-bed',
+          label: 'Cozy in Bed',
+          color: 'btn-coral',
+          svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20"><rect x="14" y="38" width="52" height="20" rx="6" fill="#FED7AA" stroke="#C2410C" stroke-width="3.5"/><rect x="18" y="28" width="18" height="12" rx="5" fill="white" stroke="#C2410C" stroke-width="3"/><path d="M56 14C51 16 49 22 52 27C55 31 61 32 65 29C60 29 56 25 56 20C56 18 56 16 56 14Z" fill="#FACC15"/></svg>`
+        }
+      ]
+    };
+
+    const JAR_STAR_COORDS = [
+      { x: 88, y: 262, rot: -8 },
+      { x: 172, y: 262, rot: 10 },
+      { x: 130, y: 202, rot: -5 },
+      { x: 88, y: 140, rot: 8 },
+      { x: 172, y: 140, rot: -10 }
+    ];
+
+    const ASCENDING_NOTES = [523.25, 587.33, 659.25, 783.99, 1046.50]; // C5 D5 E5 G5 C6
+
+    let activeRoutineType = 'morning';
+    let completedSteps = new Set();
+
+    function setRoutineType(type) {
+      activeRoutineType = type;
+      completedSteps.clear();
+
+      const morningBtn = document.getElementById('btn-routine-morning');
+      const bedtimeBtn = document.getElementById('btn-routine-bedtime');
+
+      if (morningBtn && bedtimeBtn) {
+        if (type === 'morning') {
+          morningBtn.className = 'btn-tactile btn-butter px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial';
+          bedtimeBtn.className = 'btn-tactile btn-cream px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial';
+        } else {
+          bedtimeBtn.className = 'btn-tactile btn-lavender px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial';
+          morningBtn.className = 'btn-tactile btn-cream px-4 sm:px-6 text-base sm:text-lg flex-1 sm:flex-initial';
+        }
+      }
+
+      document.getElementById('routine-celebration')?.classList.add('hidden');
+      renderRoutineCards();
+      renderStarJar();
+    }
+
+    function resetRoutineJar() {
+      playHarpNote(440, 0.3);
+      completedSteps.clear();
+      document.getElementById('routine-celebration')?.classList.add('hidden');
+      renderRoutineCards();
+      renderStarJar();
+    }
+
+    function resetRoutineJar() {
+      playHarpNote(440, 0.3);
+      completedSteps.clear();
+      document.getElementById('routine-celebration').classList.add('hidden');
+      renderRoutineCards();
+      renderStarJar();
+    }
+
+    function renderRoutineCards() {
+      const grid = document.getElementById('routine-cards-grid');
+      grid.innerHTML = '';
+      const steps = ROUTINE_DATA[activeRoutineType];
+
+      steps.forEach((step, index) => {
+        const isDone = completedSteps.has(step.id);
+        const card = document.createElement('button');
+        card.className = `btn-tactile ${isDone ? 'btn-sage ring-4 ring-emerald-300' : step.color} p-4 flex-col h-auto min-h-[146px] text-center relative`;
+        card.innerHTML = `
+          <span class="absolute top-2.5 left-3 text-xs sm:text-sm font-black bg-white/80 px-2.5 py-0.5 rounded-full text-slate-700">
+            ${index + 1}
+          </span>
+          ${isDone ? `<span class="absolute top-2 right-2.5 text-2xl">✅</span>` : ''}
+          <div class="mt-2 transition-transform ${isDone ? 'scale-95 opacity-90' : ''}">
+            ${step.svg}
+          </div>
+          <span class="text-base sm:text-lg font-black text-slate-800 leading-tight mt-1">
+            ${step.label}
+          </span>
+        `;
+
+        card.onclick = (e) => handleStepTap(step.id, card, e);
+        grid.appendChild(card);
+      });
+    }
+
+    function handleStepTap(stepId, cardEl, event) {
+      ensureAudioContext();
+      if (completedSteps.has(stepId)) {
+        // Gentle chime if tapping already-done card
+        playHarpNote(659.25, 0.3);
+        return;
+      }
+
+      completedSteps.add(stepId);
+      const count = completedSteps.size;
+
+      // Play ascending harp note
+      playHarpNote(ASCENDING_NOTES[Math.min(count - 1, ASCENDING_NOTES.length - 1)], 0.65);
+
+      // Pastel sparkle burst at tap position
+      const rect = cardEl.getBoundingClientRect();
+      burstPastelConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+
+      renderRoutineCards();
+      renderStarJar(true);
+
+      if (count === 5) {
+        document.getElementById('routine-celebration')?.classList.remove('hidden');
+        setTimeout(() => {
+          playWindChimeChord();
+          burstPastelConfetti(window.innerWidth * 0.5, window.innerHeight * 0.35, 55);
+        }, 250);
+      }
+    }
+
+    function renderStarJar(animateNewest = false) {
+      const layer = document.getElementById('jar-stars-layer');
+      const count = completedSteps.size;
+      document.getElementById('jar-counter-label').textContent = `${count} of 5 Stars Earned`;
+
+      layer.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const pos = JAR_STAR_COORDS[i];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        if (animateNewest && i === count - 1) {
+          inner.classList.add('star-drop-anim');
+        }
+
+        // Soft warm radial glow behind each earned star
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('r', '34');
+        halo.setAttribute('fill', '#FEF08A');
+        halo.setAttribute('opacity', '0.55');
+
+        // Large 56px-diameter glowing gold 5-point star
+        const starGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        starGroup.setAttribute('transform', `rotate(${pos.rot})`);
+
+        const starPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        starPath.setAttribute('d', 'M0 -28L8.2 -10.6L27.4 -7.9L13.7 5.5L17.0 24.5L0 15.5L-17.0 24.5L-13.7 5.5L-27.4 -7.9L-8.2 -10.6Z');
+        starPath.setAttribute('fill', 'url(#goldStarFillGrad)');
+        starPath.setAttribute('stroke', '#D97706');
+        starPath.setAttribute('stroke-width', '3.5');
+        starPath.setAttribute('stroke-linejoin', 'round');
+
+        // Glossy inner star highlight
+        const shine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        shine.setAttribute('d', 'M-3 -17L-7 -8L-16 -6.5');
+        shine.setAttribute('stroke', '#FFFBEB');
+        shine.setAttribute('stroke-width', '3');
+        shine.setAttribute('stroke-linecap', 'round');
+        shine.setAttribute('fill', 'none');
+
+        starGroup.appendChild(starPath);
+        starGroup.appendChild(shine);
+        inner.appendChild(halo);
+        inner.appendChild(starGroup);
+        g.appendChild(inner);
+        layer.appendChild(g);
+      }
+    }
+
+    /* =========================================================================
+       5. MODULE 2: VISUAL TRANSITION TIMER (NO STRESSFUL NUMBERS)
+       ========================================================================= */
+    const TIMER_CHARACTERS = {
+      bluey: {
+        name: 'Bluey',
+        emoji: '🐶',
+        destination: 'Backyard House',
+        btnStyle: 'btn-sky',
+        containerClass: 'w-full rounded-3xl overflow-hidden border-3 border-sky-200 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 transition-colors duration-300',
+        trailBase: '#E2E8F0',
+        trailDash: '#CBD5E1',
+        worldBg: `
+          <!-- Warm Sunny Sky & Fluffy Clouds -->
+          <circle cx="95" cy="58" r="30" fill="#F6D365" opacity="0.95"/>
+          <path d="M230 75H295C306 75 315 66 315 55C315 44.5 307 36 296.8 35.1C292.7 22 280.5 12.5 266 12.5C248.3 12.5 234 26.8 234 44.5C234 45.3 234 46.2 234.1 47C225.7 48.7 219.5 56.1 219.5 65C219.5 70.5 224.2 75 230 75Z" fill="white" opacity="0.88"/>
+          <path d="M510 65H565C574 65 582 57.5 582 48C582 39 575 31.5 566.2 30.8C562.6 19.5 552 11.5 539.5 11.5C524 11.5 511.5 24 511.5 39.5C511.5 40.2 511.5 40.9 511.6 41.6C504.3 43.1 499 49.5 499 57C499 61.4 503.8 65 510 65Z" fill="white" opacity="0.82"/>
+          <!-- Rolling Pastel Meadow Hills -->
+          <path d="M0 165Q200 120 420 165T800 150V280H0Z" fill="#B7DEC3"/>
+          <path d="M0 190Q250 160 520 195T800 180V280H0Z" fill="#8FC09E"/>
+          <!-- Cute Backyard White Picket Fence & Garden Flowers -->
+          <g stroke="#CBD5E1" stroke-width="2" fill="#FFFFFF">
+            <rect x="150" y="138" width="10" height="32" rx="3"/>
+            <rect x="172" y="138" width="10" height="32" rx="3"/>
+            <rect x="194" y="138" width="10" height="32" rx="3"/>
+            <rect x="216" y="138" width="10" height="32" rx="3"/>
+            <rect x="145" y="147" width="88" height="6" rx="2"/>
+            <rect x="145" y="159" width="88" height="6" rx="2"/>
+          </g>
+          <circle cx="255" cy="166" r="6" fill="#F4A28C"/>
+          <circle cx="255" cy="166" r="2.5" fill="#FACC15"/>
+          <circle cx="485" cy="172" r="6" fill="#B8A9E6"/>
+          <circle cx="485" cy="172" r="2.5" fill="#FACC15"/>
+        `,
+        worldDest: `
+          <!-- Heeler Backyard House -->
+          <rect x="70" y="18" width="12" height="22" rx="3" fill="#F4A28C" stroke="#C2644F" stroke-width="3"/>
+          <path d="M22 48L55 20L88 48V104H22V48Z" fill="#FFFBEB" stroke="#D4AC3B" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M14 52L55 18L96 52" stroke="#F4A28C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M14 52L55 18L96 52" stroke="#C2644F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M43 104V76C43 69.3726 48.3726 64 55 64C61.6274 64 67 69.3726 67 76V104H43Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="3.5"/>
+          <circle cx="60" cy="86" r="2.5" fill="#0284C7"/>
+          <circle cx="55" cy="46" r="10" fill="#E0F2FE" stroke="#C2644F" stroke-width="3"/>
+          <circle cx="55" cy="46" r="4" fill="#F6D365"/>
+        `,
+        svg: `
+          <!-- Wagging Blue Tail with Light Sky Tip -->
+          <path d="M-18 14C-30 8 -34 -2 -28 -8C-24 -12 -18 -6 -16 6" fill="#6BB5E0" stroke="#2B4C7E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="-28" cy="-7" r="4.5" fill="#BFE3F7"/>
+          <!-- Left Pointy Ear (Back) -->
+          <path d="M-12 -24L-17 -44L-1 -31Z" fill="#5BA4CF" stroke="#2B4C7E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-11 -27L-14 -39L-4 -31Z" fill="#F5D08A"/>
+          <!-- Rectangular Puppy Body -->
+          <rect x="-18" y="-2" width="32" height="28" rx="11" fill="#6BB5E0" stroke="#2B4C7E" stroke-width="3.2"/>
+          <!-- Light Sky Belly Patch -->
+          <rect x="-6" y="3" width="16" height="19" rx="7" fill="#BFE3F7"/>
+          <!-- Dark Navy Back Spot -->
+          <ellipse cx="-12" cy="10" rx="4.5" ry="7" fill="#2B4C7E"/>
+          <!-- Puppy Head -->
+          <rect x="-16" y="-32" width="32" height="32" rx="12" fill="#6BB5E0" stroke="#2B4C7E" stroke-width="3.2"/>
+          <!-- Right Pointy Ear (Front) -->
+          <path d="M2 -27L9 -46L15 -26Z" fill="#5BA4CF" stroke="#2B4C7E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M5 -28L9 -40L12 -28Z" fill="#F5D08A"/>
+          <!-- Dark Blue Eye Patches & Eyebrows -->
+          <ellipse cx="0" cy="-19" rx="6" ry="7" fill="#2B4C7E"/>
+          <ellipse cx="11" cy="-19" rx="5.5" ry="7" fill="#2B4C7E"/>
+          <rect x="-4" y="-28" width="6" height="3" rx="1.5" fill="#F5D08A"/>
+          <rect x="8" y="-28" width="6" height="3" rx="1.5" fill="#F5D08A"/>
+          <!-- Big Expressive Eyes -->
+          <circle cx="1" cy="-18" r="4.2" fill="white"/>
+          <circle cx="2" cy="-18" r="2.2" fill="#1E293B"/>
+          <circle cx="11" cy="-18" r="4.2" fill="white"/>
+          <circle cx="12" cy="-18" r="2.2" fill="#1E293B"/>
+          <!-- Warm Tan Muzzle & Happy Smile -->
+          <rect x="-2" y="-15" width="22" height="14" rx="7" fill="#F7D99C" stroke="#2B4C7E" stroke-width="2.8"/>
+          <ellipse cx="16" cy="-12" rx="4.2" ry="3.2" fill="#1E293B"/>
+          <path d="M5 -6Q10 -2 15 -6" stroke="#2B4C7E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Cute Little Blue Arms & Feet -->
+          <rect x="4" y="6" width="12" height="6" rx="3" fill="#6BB5E0" stroke="#2B4C7E" stroke-width="2.5"/>
+          <rect x="-12" y="25" width="9" height="8" rx="4" fill="#BFE3F7" stroke="#2B4C7E" stroke-width="2.8"/>
+          <rect x="3" y="25" width="9" height="8" rx="4" fill="#BFE3F7" stroke="#2B4C7E" stroke-width="2.8"/>
+        `
+      },
+      rumi: {
+        name: 'Rumi',
+        emoji: '💜',
+        destination: 'HUNTR/X Star Stage',
+        btnStyle: 'btn-lavender',
+        containerClass: 'w-full rounded-3xl overflow-hidden border-3 border-purple-200 bg-gradient-to-b from-purple-100 via-pink-50 to-indigo-100 transition-colors duration-300',
+        trailBase: '#EDE9FE',
+        trailDash: '#C4B5FD',
+        worldBg: `
+          <!-- Dreamy Twilight Crescent Moon & Pastel Twinkling Stars -->
+          <path d="M96 32C82 36 76 52 84 64C92 75 108 77 118 69C105 69 95 59 95 46C95 41 95 36 96 32Z" fill="#FDE047" stroke="#EAB308" stroke-width="2"/>
+          <path d="M210 38L213 45L220 46L215 51L216 58L210 54L204 58L205 51L200 46L207 45Z" fill="#FACC15" opacity="0.85"/>
+          <path d="M350 28L352 33L358 34L354 38L355 44L350 41L345 44L346 38L342 34L348 33Z" fill="#C084FC" opacity="0.8"/>
+          <path d="M495 42L498 48L505 49L500 54L501 60L495 57L489 60L490 54L485 49L492 48Z" fill="#F472B6" opacity="0.8"/>
+          <circle cx="280" cy="62" r="4" fill="#FDE047"/>
+          <circle cx="430" cy="54" r="3.5" fill="#A855F7"/>
+          <!-- Soft Lavender & Periwinkle Hills -->
+          <path d="M0 165Q210 120 430 165T800 150V280H0Z" fill="#DDD6FE"/>
+          <path d="M0 190Q260 158 530 195T800 180V280H0Z" fill="#C4B5FD"/>
+          <!-- Floating Musical Notes -->
+          <g fill="#9333EA" opacity="0.65">
+            <circle cx="245" cy="138" r="5"/>
+            <path d="M249 138V118L261 115V134" stroke="#9333EA" stroke-width="3" fill="none"/>
+            <circle cx="257" cy="134" r="5"/>
+          </g>
+        `,
+        worldDest: `
+          <!-- HUNTR/X Star Concert Stage -->
+          <!-- Pastel Stage Spotlights -->
+          <polygon points="22,42 8,10 36,10" fill="#FEF08A" opacity="0.45"/>
+          <polygon points="88,42 74,10 102,10" fill="#FBCFE8" opacity="0.5"/>
+          <!-- Glowing Star Archway -->
+          <path d="M16 98V54C16 32 34 18 55 18C76 18 94 32 94 54V98" stroke="#A855F7" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M16 98V54C16 32 34 18 55 18C76 18 94 32 94 54V98" stroke="#F5D0FE" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Top Concert Crown Star -->
+          <path d="M55 4L59 13L69 14L62 21L64 31L55 26L46 31L48 21L41 14L51 13Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+          <!-- Stage Platform & Steps -->
+          <rect x="8" y="88" width="94" height="16" rx="5" fill="#7E22CE" stroke="#4C1D95" stroke-width="3"/>
+          <rect x="26" y="78" width="58" height="12" rx="4" fill="#F472B6" stroke="#9D174D" stroke-width="2.5"/>
+          <!-- Cute Center Star Mic Stand -->
+          <line x1="55" y1="54" x2="55" y2="78" stroke="#E9D5FF" stroke-width="3.5"/>
+          <circle cx="55" cy="50" r="6" fill="#FDE047" stroke="#9333EA" stroke-width="2.5"/>
+        `,
+        svg: `
+          <!-- Long Iconic Purple Dragon Braid Flowing Behind -->
+          <path d="M-12 -22C-26 -18 -34 -6 -30 8C-27 17 -33 24 -38 28" stroke="#7E22CE" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M-12 -22C-26 -18 -34 -6 -30 8C-27 17 -33 24 -38 28" stroke="#A855F7" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+          <circle cx="-39" cy="29" r="4.5" fill="#FACC15" stroke="#7E22CE" stroke-width="2"/>
+          <!-- Legs & Stylish Boots -->
+          <rect x="-9" y="18" width="7" height="15" rx="3" fill="#1E293B"/>
+          <rect x="2" y="18" width="7" height="15" rx="3" fill="#1E293B"/>
+          <rect x="-10" y="27" width="10" height="6" rx="3" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+          <rect x="2" y="27" width="10" height="6" rx="3" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+          <!-- Rumi's Iconic Yellow Cropped Jacket & White Top -->
+          <rect x="-12" y="-1" width="24" height="21" rx="7" fill="#FACC15" stroke="#A16207" stroke-width="2.8"/>
+          <rect x="-5" y="0" width="10" height="19" rx="3" fill="#FFFFFF"/>
+          <path d="M-5 6H5M-5 11H5" stroke="#CBD5E1" stroke-width="2"/>
+          <!-- Chibi Head -->
+          <circle cx="0" cy="-18" r="16" fill="#FDE6D8" stroke="#4C1D95" stroke-width="2.8"/>
+          <!-- Purple Bangs & Hair Top -->
+          <path d="M-16 -18C-16 -30 -8 -36 2 -36C12 -36 17 -28 16 -18C11 -23 5 -24 0 -20C-5 -24 -11 -23 -16 -18Z" fill="#9333EA" stroke="#4C1D95" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Big Sparkling K-Pop Eyes -->
+          <circle cx="-4" cy="-16" r="3.4" fill="#3B0764"/>
+          <circle cx="-3" cy="-17" r="1.3" fill="white"/>
+          <circle cx="8" cy="-16" r="3.4" fill="#3B0764"/>
+          <circle cx="9" cy="-17" r="1.3" fill="white"/>
+          <!-- Rosy Cheeks & Happy Smile -->
+          <circle cx="-8" cy="-12" r="2.5" fill="#FDA4AF" opacity="0.8"/>
+          <circle cx="12" cy="-12" r="2.5" fill="#FDA4AF" opacity="0.8"/>
+          <path d="M-1 -11Q3 -7 7 -11" stroke="#4C1D95" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <!-- Shimmering Lavender Star Wand/Mic Held Forward -->
+          <line x1="12" y1="8" x2="24" y2="-4" stroke="#E9D5FF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 -11L27 -6L32 -5L28 -2L29 3L25 0L21 3L22 -2L18 -5L23 -6Z" fill="#C084FC" stroke="#6B21A8" stroke-width="1.8"/>
+          <!-- Yellow Jacket Sleeve -->
+          <rect x="4" y="4" width="11" height="6" rx="3" fill="#FACC15" stroke="#A16207" stroke-width="2.2"/>
+        `
+      },
+      minecraft: {
+        name: 'Minecraft Hero',
+        emoji: '⛏️',
+        destination: 'Cozy Blocky Cabin',
+        btnStyle: 'btn-sage',
+        containerClass: 'w-full rounded-3xl overflow-hidden border-3 border-emerald-300 bg-gradient-to-b from-cyan-100 via-sky-100 to-lime-100 transition-colors duration-300',
+        trailBase: '#D6D3D1',
+        trailDash: '#A8A29E',
+        worldBg: `
+          <!-- Square Pixel Sun & Blocky White Clouds -->
+          <rect x="68" y="30" width="46" height="46" rx="3" fill="#FACC15" stroke="#EAB308" stroke-width="3"/>
+          <g fill="white" opacity="0.9">
+            <rect x="210" y="36" width="76" height="22"/>
+            <rect x="226" y="24" width="44" height="14"/>
+            <rect x="470" y="44" width="68" height="20"/>
+            <rect x="484" y="34" width="38" height="12"/>
+          </g>
+          <!-- Stepped Blocky Overworld Hills (Dirt + Green Grass Top Layer) -->
+          <polygon points="0,280 0,168 170,168 170,146 340,146 340,174 540,174 540,152 800,152 800,280" fill="#B08968"/>
+          <polygon points="0,168 170,168 170,146 340,146 340,174 540,174 540,152 800,152 800,168 540,168 540,190 340,190 340,162 170,162 170,184 0,184" fill="#65A30D"/>
+          <!-- Cute Blocky Oak Tree in Background -->
+          <rect x="236" y="114" width="14" height="32" fill="#78350F"/>
+          <rect x="218" y="84" width="50" height="32" fill="#4D7C0F" stroke="#365314" stroke-width="2"/>
+          <rect x="226" y="72" width="34" height="14" fill="#65A30D"/>
+        `,
+        worldDest: `
+          <!-- Cozy Blocky Oak & Cobblestone Cabin -->
+          <!-- Stepped Pixel Roof -->
+          <rect x="26" y="18" width="58" height="12" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+          <rect x="16" y="30" width="78" height="12" fill="#B45309" stroke="#451A03" stroke-width="2.5"/>
+          <rect x="8" y="42" width="94" height="10" fill="#78350F" stroke="#451A03" stroke-width="2.5"/>
+          <!-- Oak Plank Cabin Walls -->
+          <rect x="18" y="52" width="74" height="52" fill="#D97706" stroke="#451A03" stroke-width="3"/>
+          <!-- Horizontal Plank Lines -->
+          <line x1="18" y1="68" x2="92" y2="68" stroke="#92400E" stroke-width="2"/>
+          <line x1="18" y1="84" x2="92" y2="84" stroke="#92400E" stroke-width="2"/>
+          <!-- Cobblestone Foundation -->
+          <rect x="14" y="96" width="82" height="10" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+          <!-- Blocky Oak Door -->
+          <rect x="30" y="66" width="22" height="38" fill="#92400E" stroke="#451A03" stroke-width="2.5"/>
+          <rect x="35" y="72" width="12" height="10" fill="#BAE6FD"/>
+          <!-- Square Glass Pane Window -->
+          <rect x="60" y="64" width="20" height="20" fill="#E0F2FE" stroke="#451A03" stroke-width="2.5"/>
+          <line x1="70" y1="64" x2="70" y2="84" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="60" y1="74" x2="80" y2="74" stroke="#94A3B8" stroke-width="2"/>
+          <!-- Warm Glowing Wall Torch -->
+          <rect x="10" y="66" width="5" height="14" fill="#78350F"/>
+          <rect x="9" y="60" width="7" height="7" fill="#FACC15"/>
+        `,
+        svg: `
+          <!-- Blocky Legs (Indigo Pants) -->
+          <rect x="-11" y="16" width="10" height="17" rx="1.5" fill="#4338CA" stroke="#1E1B4B" stroke-width="2.6"/>
+          <rect x="1" y="16" width="10" height="17" rx="1.5" fill="#3730A3" stroke="#1E1B4B" stroke-width="2.6"/>
+          <!-- Gray Blocky Shoes -->
+          <rect x="-11" y="29" width="10" height="4" fill="#64748B"/>
+          <rect x="1" y="29" width="10" height="4" fill="#475569"/>
+          <!-- Cyan Pixel Tunic Torso -->
+          <rect x="-14" y="-4" width="28" height="21" rx="2" fill="#22D3EE" stroke="#164E63" stroke-width="2.8"/>
+          <!-- Cute Mini Diamond Sword Held in Hand -->
+          <g transform="translate(22, 4) rotate(35)">
+            <rect x="-2.5" y="-18" width="5" height="20" rx="1" fill="#67E8F9" stroke="#0E7490" stroke-width="2"/>
+            <rect x="-7" y="1" width="14" height="4" rx="1" fill="#0891B2" stroke="#164E63" stroke-width="1.8"/>
+            <rect x="-2" y="5" width="4" height="6" rx="1" fill="#92400E" stroke="#451A03" stroke-width="1.8"/>
+          </g>
+          <!-- Blocky Right Arm -->
+          <rect x="6" y="-1" width="13" height="8" rx="1.5" fill="#F3C69F" stroke="#78350F" stroke-width="2.5"/>
+          <rect x="6" y="-1" width="6" height="8" fill="#22D3EE"/>
+          <!-- Iconic Square Minecraft Head -->
+          <rect x="-16" y="-34" width="32" height="30" rx="2.5" fill="#F3C69F" stroke="#451A03" stroke-width="2.8"/>
+          <!-- Pixelated Brown Hair Top & Sideburns -->
+          <path d="M-16 -34H16V-24H11V-28H-11V-21H-16V-34Z" fill="#5C3A21"/>
+          <!-- Classic Pixel Eyes (White + Indigo Pupils) -->
+          <rect x="-8" y="-20" width="5" height="4" fill="white"/>
+          <rect x="-5" y="-20" width="3" height="4" fill="#312E81"/>
+          <rect x="5" y="-20" width="5" height="4" fill="white"/>
+          <rect x="8" y="-20" width="3" height="4" fill="#312E81"/>
+          <!-- Blocky Smile -->
+          <rect x="-3" y="-12" width="10" height="3.5" rx="1" fill="#9A3412"/>
+        `
+      }
+    };
+
+    let selectedCharacterKey = 'bluey';
+    let timerTotalSeconds = 120;
+    let timerLabelName = '2 Minutes';
+    let timerElapsedSeconds = 0;
+    let timerInterval = null;
+    let halfwayAnnounced = false;
+
+    function selectTimerCharacter(charKey) {
+      playHarpNote(587.33, 0.35);
+      selectedCharacterKey = charKey;
+      const charData = TIMER_CHARACTERS[charKey];
+
+      // Update Character Picker Button Highlights
+      ['bluey', 'rumi', 'minecraft'].forEach(key => {
+        const btn = document.getElementById(`char-${key}`);
+        btn.classList.remove('btn-sky', 'btn-lavender', 'btn-sage', 'btn-cream');
+        if (key === charKey) {
+          btn.classList.add(TIMER_CHARACTERS[key].btnStyle);
+        } else {
+          btn.classList.add('btn-cream');
+        }
+      });
+
+      // Swap Themed Sky/Hills Background, Destination Building, Trail & Character Sprite
+      document.getElementById('meadow-scene-container').className = charData.containerClass;
+      document.getElementById('timer-world-bg').innerHTML = charData.worldBg;
+      document.getElementById('timer-world-dest').innerHTML = charData.worldDest;
+      document.getElementById('timer-trail-base').setAttribute('stroke', charData.trailBase);
+      document.getElementById('timer-trail-dashes').setAttribute('stroke', charData.trailDash);
+      document.getElementById('bunny-sprite-inner').innerHTML = charData.svg;
+      document.getElementById('timer-char-emoji').textContent = charData.emoji;
+
+      // Refresh status message appropriately
+      const progress = timerElapsedSeconds / timerTotalSeconds;
+      if (progress >= 1) {
+        document.getElementById('timer-status-message').textContent = `${charData.emoji} Hooray! ${charData.name} arrived at the ${charData.destination}!`;
+      } else if (timerInterval) {
+        document.getElementById('timer-status-message').textContent = `${charData.name} is walking to the ${charData.destination}! (${timerLabelName})`;
+      } else if (timerElapsedSeconds > 0) {
+        document.getElementById('timer-status-message').textContent = `${charData.name} is resting for a moment...`;
+      } else {
+        document.getElementById('timer-status-message').textContent = `Ready to walk to the ${charData.destination}! (${timerLabelName})`;
+      }
+    }
+
+    function selectTimerPreset(seconds, label) {
+      playHarpNote(523.25, 0.35);
+      timerTotalSeconds = seconds;
+      timerLabelName = label;
+
+      [120, 300, 600, 15].forEach(sec => {
+        const btn = document.getElementById(`preset-${sec}`);
+        if (sec === seconds) {
+          btn.classList.remove('btn-cream');
+          btn.classList.add('btn-sky');
+        } else {
+          btn.classList.remove('btn-sky');
+          btn.classList.add('btn-cream');
+        }
+      });
+
+      resetVisualTimer(false);
+    }
+
+    function startVisualTimer() {
+      ensureAudioContext();
+      if (timerInterval) return;
+
+      if (timerElapsedSeconds >= timerTotalSeconds) {
+        timerElapsedSeconds = 0;
+        halfwayAnnounced = false;
+      }
+
+      const charData = TIMER_CHARACTERS[selectedCharacterKey];
+      playHarpNote(587.33, 0.4);
+      document.getElementById('timer-status-message').textContent = `${charData.name} is walking to the ${charData.destination}! (${timerLabelName})`;
+      document.getElementById('bunny-sprite-inner').classList.add('bunny-walking');
+
+      let lastTick = performance.now();
+      timerInterval = setInterval(() => {
+        const now = performance.now();
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+
+        timerElapsedSeconds = Math.min(timerTotalSeconds, timerElapsedSeconds + dt);
+        const progress = timerElapsedSeconds / timerTotalSeconds;
+        updateBunnyPathUI(progress);
+
+        // Gentle 50% milestone cue
+        if (progress >= 0.5 && !halfwayAnnounced && progress < 0.98) {
+          halfwayAnnounced = true;
+          playHarpNote(659.25, 0.5);
+          document.getElementById('timer-milestone-badge').classList.remove('hidden');
+        }
+
+        // Arrived at Destination!
+        if (progress >= 1) {
+          const activeChar = TIMER_CHARACTERS[selectedCharacterKey];
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('bunny-sprite-inner').classList.remove('bunny-walking');
+          document.getElementById('timer-milestone-badge').classList.add('hidden');
+          document.getElementById('timer-status-message').textContent = `${activeChar.emoji} Hooray! ${activeChar.name} arrived at the ${activeChar.destination}!`;
+          playWindChimeChord();
+          burstPastelConfetti(window.innerWidth * 0.72, window.innerHeight * 0.5, 45);
+        }
+      }, 50);
+    }
+
+    function pauseVisualTimer() {
+      if (timerInterval) {
+        const charData = TIMER_CHARACTERS[selectedCharacterKey];
+        clearInterval(timerInterval);
+        timerInterval = null;
+        playHarpNote(440, 0.3);
+        document.getElementById('bunny-sprite-inner').classList.remove('bunny-walking');
+        document.getElementById('timer-status-message').textContent = `${charData.name} is resting for a moment...`;
+      }
+    }
+
+    function resetVisualTimer(playSound = true) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (playSound) playHarpNote(392, 0.3);
+      const charData = TIMER_CHARACTERS[selectedCharacterKey];
+      timerElapsedSeconds = 0;
+      halfwayAnnounced = false;
+      document.getElementById('bunny-sprite-inner').classList.remove('bunny-walking');
+      document.getElementById('timer-milestone-badge').classList.add('hidden');
+      document.getElementById('timer-status-message').textContent = `Ready to walk to the ${charData.destination}! (${timerLabelName})`;
+      updateBunnyPathUI(0);
+    }
+
+    function updateBunnyPathUI(progress) {
+      // Path spans x = 80 to x = 670
+      const startX = 80;
+      const endX = 670;
+      const currentX = startX + (endX - startX) * progress;
+
+      document.getElementById('bunny-walker').setAttribute('transform', `translate(${currentX.toFixed(1)}, 175)`);
+      document.getElementById('bunny-rainbow-trail').setAttribute('x2', currentX.toFixed(1));
+    }
+
+    /* =========================================================================
+       6. MODULE 3: TACTILE CALMING & FEELINGS CORNER
+       ========================================================================= */
+    let activeCalmingTool = 'wiggly';
+
+    function selectCalmingTool(toolKey) {
+      ensureAudioContext();
+      playHarpNote(523.25, 0.35);
+      activeCalmingTool = toolKey;
+
+      const styles = {
+        wiggly: 'btn-coral',
+        frustrated: 'btn-sky',
+        overwhelmed: 'btn-lavender',
+        sleepy: 'btn-butter'
+      };
+
+      ['wiggly', 'frustrated', 'overwhelmed', 'sleepy'].forEach(key => {
+        const cardBtn = document.getElementById(`feel-${key}`);
+        const toolPanel = document.getElementById(`tool-${key}`);
+        cardBtn.classList.remove('btn-coral', 'btn-sky', 'btn-lavender', 'btn-butter', 'btn-cream');
+
+        if (key === toolKey) {
+          cardBtn.classList.add(styles[key]);
+          toolPanel.classList.remove('hidden');
+        } else {
+          cardBtn.classList.add('btn-cream');
+          toolPanel.classList.add('hidden');
+        }
+      });
+
+      resizeCalmingCanvases();
+    }
+
+    function resizeCalmingCanvases() {
+      const infCanvas = document.getElementById('infinity-canvas');
+      if (infCanvas && infCanvas.parentElement.clientWidth > 0) {
+        infCanvas.width = infCanvas.parentElement.clientWidth;
+        infCanvas.height = infCanvas.clientHeight;
+      }
+      const ffCanvas = document.getElementById('firefly-canvas');
+      if (ffCanvas && ffCanvas.parentElement.clientWidth > 0) {
+        ffCanvas.width = ffCanvas.parentElement.clientWidth;
+        ffCanvas.height = ffCanvas.clientHeight;
+      }
+    }
+    window.addEventListener('resize', resizeCalmingCanvases);
+
+    /* --- SUB-TOOL A: SENSORY BUBBLE WRAP (4x5 Grid) --- */
+    function buildBubbleWrapGrid() {
+      const grid = document.getElementById('bubble-wrap-grid');
+      grid.innerHTML = '';
+      const bubbleColors = [
+        'bg-rose-200 border-rose-300',
+        'bg-sky-200 border-sky-300',
+        'bg-amber-200 border-amber-300',
+        'bg-emerald-200 border-emerald-300',
+        'bg-purple-200 border-purple-300'
+      ];
+
+      for (let i = 0; i < 20; i++) {
+        const bubble = document.createElement('div');
+        const colorClass = bubbleColors[i % bubbleColors.length];
+        bubble.className = `bubble-dome bubble-unpopped aspect-square w-full border-3 ${colorClass} flex items-center justify-center relative`;
+        bubble.dataset.popped = 'false';
+
+        // Glossy inner highlight dot
+        bubble.innerHTML = `<div class="w-1/3 h-1/3 rounded-full bg-white/75 -translate-x-1.5 -translate-y-1.5 pointer-events-none"></div>`;
+
+        const popThisBubble = () => {
+          if (bubble.dataset.popped === 'false') {
+            bubble.dataset.popped = 'true';
+            bubble.classList.remove('bubble-unpopped');
+            bubble.classList.add('bubble-popped');
+            playBubblePop();
+          }
+        };
+
+        bubble.addEventListener('pointerdown', popThisBubble);
+        bubble.addEventListener('pointerenter', (e) => {
+          if (e.buttons === 1) popThisBubble();
+        });
+
+        grid.appendChild(bubble);
+      }
+
+      // Support smooth touch-drag popping across multiple bubbles
+      grid.addEventListener('touchmove', (e) => {
+        const touch = e.touches[0];
+        const target = document.elementFromPoint(touch.clientX, touch.clientY);
+        if (target && target.classList.contains('bubble-dome') && target.dataset.popped === 'false') {
+          target.dataset.popped = 'true';
+          target.classList.remove('bubble-unpopped');
+          target.classList.add('bubble-popped');
+          playBubblePop();
+        }
+      }, { passive: true });
+    }
+
+    /* --- SUB-TOOL B: GLOWING INFINITY BREATHING LOOP --- */
+    const infinityCanvas = document.getElementById('infinity-canvas');
+    const infCtx = infinityCanvas.getContext('2d');
+    let touchSparks = [];
+    let isTracingInfinity = false;
+
+    function addInfinityTouchSpark(x, y) {
+      const colors = ['#F6D365', '#7BB8D8', '#7FB08E', '#F4A28C', '#B8A9E6'];
+      for (let i = 0; i < 3; i++) {
+        touchSparks.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: -0.5 - Math.random() * 1.2,
+          r: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+    }
+
+    infinityCanvas.addEventListener('pointerdown', (e) => {
+      isTracingInfinity = true;
+      const rect = infinityCanvas.getBoundingClientRect();
+      addInfinityTouchSpark(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    infinityCanvas.addEventListener('pointermove', (e) => {
+      if (!isTracingInfinity) return;
+      const rect = infinityCanvas.getBoundingClientRect();
+      addInfinityTouchSpark(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    window.addEventListener('pointerup', () => { isTracingInfinity = false; });
+
+    function drawInfinityLoop(now) {
+      if (activeCalmingTool === 'frustrated' && infinityCanvas.width > 0) {
+        const w = infinityCanvas.width;
+        const h = infinityCanvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const rx = Math.min(w * 0.36, 210);
+        const ry = Math.min(h * 0.34, 85);
+
+        infCtx.clearRect(0, 0, w, h);
+
+        // Draw smooth Lemniscate (Figure-8) track
+        infCtx.save();
+        infCtx.beginPath();
+        for (let step = 0; step <= 120; step++) {
+          const t = (step / 120) * Math.PI * 2;
+          const denom = 1 + Math.sin(t) * Math.sin(t);
+          const x = cx + (rx * Math.cos(t)) / denom;
+          const y = cy + (ry * Math.sin(t) * Math.cos(t)) / denom;
+          if (step === 0) infCtx.moveTo(x, y);
+          else infCtx.lineTo(x, y);
+        }
+        infCtx.closePath();
+        infCtx.strokeStyle = 'rgba(123, 184, 216, 0.35)';
+        infCtx.lineWidth = 18;
+        infCtx.stroke();
+
+        infCtx.strokeStyle = '#7BB8D8';
+        infCtx.lineWidth = 4;
+        infCtx.setLineDash([8, 8]);
+        infCtx.stroke();
+        infCtx.restore();
+
+        // Smooth 10-second loop period (5s Breathe In, 5s Blow Out)
+        const period = 10000;
+        const t = ((now % period) / period) * Math.PI * 2;
+        const denom = 1 + Math.sin(t) * Math.sin(t);
+        const fx = cx + (rx * Math.cos(t)) / denom;
+        const fy = cy + (ry * Math.sin(t) * Math.cos(t)) / denom;
+
+        const promptPill = document.getElementById('infinity-prompt-pill');
+        if ((now % period) < period / 2) {
+          if (promptPill.textContent !== 'Breathe In Slowly... 🌸') {
+            promptPill.textContent = 'Breathe In Slowly... 🌸';
+          }
+        } else {
+          if (promptPill.textContent !== 'Blow Out Softly... 🌬️') {
+            promptPill.textContent = 'Blow Out Softly... 🌬️';
+          }
+        }
+
+        // Draw finger trace sparkles
+        for (let i = touchSparks.length - 1; i >= 0; i--) {
+          const sp = touchSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha -= 0.025;
+          if (sp.alpha <= 0) {
+            touchSparks.splice(i, 1);
+            continue;
+          }
+          infCtx.save();
+          infCtx.globalAlpha = sp.alpha;
+          drawStarPolygon(infCtx, sp.x, sp.y, sp.r, sp.color);
+          infCtx.restore();
+        }
+
+        // Draw Glowing Guide Firefly on the Loop
+        infCtx.save();
+        const glow = infCtx.createRadialGradient(fx, fy, 4, fx, fy, 36);
+        glow.addColorStop(0, 'rgba(246, 211, 101, 0.95)');
+        glow.addColorStop(0.5, 'rgba(246, 211, 101, 0.35)');
+        glow.addColorStop(1, 'rgba(246, 211, 101, 0)');
+        infCtx.fillStyle = glow;
+        infCtx.beginPath();
+        infCtx.arc(fx, fy, 36, 0, Math.PI * 2);
+        infCtx.fill();
+
+        infCtx.fillStyle = '#FEF08A';
+        infCtx.beginPath();
+        infCtx.arc(fx, fy, 11, 0, Math.PI * 2);
+        infCtx.fill();
+        infCtx.restore();
+      }
+      requestAnimationFrame(drawInfinityLoop);
+    }
+    requestAnimationFrame(drawInfinityLoop);
+
+    /* --- SUB-TOOL C: QUIET FIREFLY & RAIN JAR --- */
+    const fireflyCanvas = document.getElementById('firefly-canvas');
+    const ffCtx = fireflyCanvas.getContext('2d');
+    const jarFireflies = Array.from({ length: 14 }, (_, i) => ({
+      x: 60 + Math.random() * 500,
+      y: 40 + Math.random() * 200,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.45,
+      phase: i * 0.7,
+      boost: 0
+    }));
+
+    fireflyCanvas.addEventListener('pointerdown', (e) => {
+      ensureAudioContext();
+      const rect = fireflyCanvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      let tappedAny = false;
+      jarFireflies.forEach(ff => {
+        if (Math.hypot(px - ff.x, py - ff.y) < 42) {
+          ff.boost = 1.0;
+          tappedAny = true;
+        }
+      });
+      if (tappedAny) {
+        playHarpNote(783.99, 0.45);
+      }
+    });
+
+    function animateFireflies(now) {
+      if (activeCalmingTool === 'overwhelmed' && fireflyCanvas.width > 0) {
+        const w = fireflyCanvas.width;
+        const h = fireflyCanvas.height;
+        ffCtx.clearRect(0, 0, w, h);
+
+        // Subtle falling rain streaks when rain toggle is active
+        if (isRainPlaying) {
+          ffCtx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+          ffCtx.lineWidth = 1.5;
+          for (let r = 0; r < 28; r++) {
+            const rx = ((r * 97 + now * 0.08) % w);
+            const ry = ((r * 53 + now * 0.35) % h);
+            ffCtx.beginPath();
+            ffCtx.moveTo(rx, ry);
+            ffCtx.lineTo(rx - 4, ry + 14);
+            ffCtx.stroke();
+          }
+        }
+
+        jarFireflies.forEach(ff => {
+          ff.x += ff.vx;
+          ff.y += ff.vy;
+          if (ff.x < 24 || ff.x > w - 24) ff.vx *= -1;
+          if (ff.y < 24 || ff.y > h - 24) ff.vy *= -1;
+          if (ff.boost > 0) ff.boost = Math.max(0, ff.boost - 0.015);
+
+          const pulse = 0.55 + 0.45 * Math.sin(now * 0.0022 + ff.phase);
+          const radius = 22 + ff.boost * 24;
+
+          ffCtx.save();
+          const grad = ffCtx.createRadialGradient(ff.x, ff.y, 2, ff.x, ff.y, radius);
+          grad.addColorStop(0, `rgba(254, 240, 138, ${Math.min(1, pulse + ff.boost)})`);
+          grad.addColorStop(0.5, `rgba(246, 211, 101, ${(pulse + ff.boost) * 0.35})`);
+          grad.addColorStop(1, 'rgba(246, 211, 101, 0)');
+          ffCtx.fillStyle = grad;
+          ffCtx.beginPath();
+          ffCtx.arc(ff.x, ff.y, radius, 0, Math.PI * 2);
+          ffCtx.fill();
+
+          ffCtx.fillStyle = '#FEF9C3';
+          ffCtx.beginPath();
+          ffCtx.arc(ff.x, ff.y, 4.5 + ff.boost * 3, 0, Math.PI * 2);
+          ffCtx.fill();
+          ffCtx.restore();
+        });
+      }
+      requestAnimationFrame(animateFireflies);
+    }
+    requestAnimationFrame(animateFireflies);
+
+    /* --- SUB-TOOL D: GENTLE WAKE-UP STRETCH CELEBRATION --- */
+    const BOY_STRETCHES = {
+      reach: {
+        title: '1. Big Sky Reach! ☁️✨',
+        desc: 'Reach both hands high up to tickle the clouds with Leo!',
+        battery: '⚡⚡ Charging Up!',
+        animClass: 'anim-boy-reach'
+      },
+      turtle: {
+        title: '2. Turtle Shoulder Squeeze! 🐢',
+        desc: 'Squeeze your shoulders up to your ears, then relax down!',
+        battery: '⚡⚡⚡ Getting Stronger!',
+        animClass: 'anim-boy-turtle'
+      },
+      shake: {
+        title: '3. Happy Shake Out! 🐶💦',
+        desc: 'Wiggle your arms and hands fast with Leo to wake up!',
+        battery: '🔋💚 100% Super Charged!',
+        animClass: 'anim-boy-shake'
+      }
+    };
+
+    function triggerBoyStretch(stretchKey, btnEl) {
+      ensureAudioContext();
+      playWindChimeChord();
+
+      const info = BOY_STRETCHES[stretchKey];
+      const svg = document.getElementById('stretch-boy-svg');
+      svg.classList.remove('anim-boy-reach', 'anim-boy-turtle', 'anim-boy-shake');
+      void svg.offsetWidth;
+      svg.classList.add(info.animClass);
+
+      // Toggle movement-specific SVG accents
+      document.getElementById('boy-reach-stars').classList.toggle('hidden', stretchKey !== 'reach');
+      document.getElementById('boy-shake-lines').classList.toggle('hidden', stretchKey !== 'shake');
+
+      // Update live prompt & battery meter
+      document.getElementById('boy-active-title').textContent = info.title;
+      document.getElementById('boy-active-desc').textContent = info.desc;
+      document.getElementById('boy-battery-label').textContent = info.battery;
+      document.getElementById('btn-boy-rest').classList.remove('hidden');
+
+      // Highlight active card
+      ['reach', 'turtle', 'shake'].forEach(key => {
+        const card = document.getElementById(`stretch-card-${key}`);
+        card.classList.toggle('ring-4', key === stretchKey);
+        card.classList.toggle('ring-emerald-400', key === stretchKey);
+      });
+
+      const rect = btnEl.getBoundingClientRect();
+      burstPastelConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+    }
+
+    function stopBoyStretch() {
+      playHarpNote(440, 0.3);
+      const svg = document.getElementById('stretch-boy-svg');
+      svg.classList.remove('anim-boy-reach', 'anim-boy-turtle', 'anim-boy-shake');
+      document.getElementById('boy-reach-stars').classList.add('hidden');
+      document.getElementById('boy-shake-lines').classList.add('hidden');
+      document.getElementById('boy-active-title').textContent = 'Great stretching! Tap another card anytime 🌟';
+      document.getElementById('boy-active-desc').textContent = 'Leo is taking a calm, cozy breath.';
+      document.getElementById('btn-boy-rest').classList.add('hidden');
+      ['reach', 'turtle', 'shake'].forEach(key => {
+        document.getElementById(`stretch-card-${key}`).classList.remove('ring-4', 'ring-emerald-400');
+      });
+    }
+
+    /* =========================================================================
+       7. INITIALIZE DEFAULT STATE ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRoutineCards();
+      renderStarJar();
+      selectTimerCharacter('bluey');
+      buildBubbleWrapGrid();
+      resizeCalmingCanvases();
+    });
+  </script>
+</body>
+</html>
